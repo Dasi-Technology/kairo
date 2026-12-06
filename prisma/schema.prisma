@@ -1,0 +1,440 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id                String                @id @default(cuid())
+  name              String
+  rut               String                @unique
+  slug              String                @unique
+  createdAt         DateTime              @default(now())
+  users             User[]
+  settings          CompanySettings?
+  counterparties    Counterparty[]
+  funds             Fund[]
+  documents         Document[]
+  captures          DocumentCapture[]
+  bankAccounts      BankAccount[]
+  bankTransactions  BankTransaction[]
+  memoryRules       AgentMemoryRule[]
+  whatsappSession   WhatsAppSession?
+  auditLogs         AuditLog[]
+  accounts          AccountingAccount[]
+  costCenters       CostCenter[]
+  journalEntries    JournalEntry[]
+  backgroundJobs    BackgroundJob[]
+  paykuPayments     PaykuPayment[]
+  automationRules   AutomationRule[]
+}
+
+model User {
+  id             String       @id @default(cuid())
+  email          String       @unique
+  passwordHash   String
+  name           String
+  rut            String?
+  role           String       @default("TREASURER") // ADMIN | APPROVER | TREASURER | SUBMITTER
+  active         Boolean      @default(true)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String?
+  userName       String
+  userRole       String
+  action         String       // DOCUMENT_CREATED | DOCUMENT_APPROVED | PAYROLL_EXPORTED | PERIOD_CLOSED | AR_REMINDER_SENT | USER_LOGIN | ...
+  entityType     String       // DOCUMENT | PAYROLL | PERIOD | FUND | SUPPLIER | USER | ACCOUNTING | JOB
+  entityId       String?
+  summary        String
+  metadataJson   String?
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
+}
+
+model DocumentCapture {
+  id              String       @id @default(cuid())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  provider        String
+  channelAccount  String
+  sourceMessageId String
+  mimeType        String
+  contentHash     String?
+  attachmentRef   String?
+  extractedFields String?      // JSON string
+  status          String       @default("RECEIVED") // RECEIVED | REVIEW | FAILED | LINKED
+  documentId      String?
+  document        Document?    @relation(fields: [documentId], references: [id])
+  createdAt       DateTime     @default(now())
+
+  @@unique([provider, channelAccount, sourceMessageId])
+  @@index([organizationId])
+}
+
+model Counterparty {
+  id                 String       @id @default(cuid())
+  organizationId     String
+  organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  rut                String
+  name               String
+  contactEmail       String?
+  contactPhone       String?
+  isSupplier         Boolean      @default(true)
+  isCustomer         Boolean      @default(false)
+  bankAccountInfo    String?      // JSON string
+  cromaRiskLevel     String?      // LOW | MEDIUM | HIGH
+  cromaReportJson    String?      // JSON string: SII, CMF, PJUD, TTA
+  corporateGraphJson String?      // JSON string: recursive partners + related companies
+  cromaCheckedAt     DateTime?
+  documents          Document[]
+  createdAt          DateTime     @default(now())
+
+  @@unique([organizationId, rut])
+  @@index([organizationId])
+}
+
+model CostCenter {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  code           String        // e.g. CC-OBRA-N
+  name           String
+  active         Boolean       @default(true)
+  funds          Fund[]
+  documents      Document[]
+  journalLines   JournalLine[]
+  createdAt      DateTime      @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+model Fund {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  code           String       // e.g. #ObraNorte
+  ownerName      String
+  ownerRut       String?
+  accessPin      String?      // PIN de 4-6 dígitos para validación en portal /rendiciones
+  budgetAmount   Int          // CLP integers
+  spentAmount    Int          @default(0)
+  status         String       @default("OPEN") // OPEN | CLOSED
+  closingDate    DateTime?
+  costCenterId   String?
+  costCenter     CostCenter?  @relation(fields: [costCenterId], references: [id])
+  documents      Document[]
+  createdAt      DateTime     @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+model Document {
+  id                  String                @id @default(cuid())
+  organizationId      String
+  organization        Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  direction           String                // AP | AR | EXPENSE
+  source              String                // WEB_UPLOAD | WHATSAPP | SII_SYNC | PORTAL
+  docType             String                // FACTURA | BOLETA | NC | GASTO_BANCARIO | INGRESO_BANCARIO
+  folio               String?
+  issueDate           DateTime
+  dueDate             DateTime?
+  netAmount           Int                   // CLP integers
+  taxAmount           Int
+  totalAmount         Int
+  paidAmount          Int                   @default(0)
+  status              String                // PENDING | REVIEW | APPROVED | SCHEDULED | PARTIAL | PAID | BLOCKED | REJECTED | PROMISED_TO_PAY
+  isFactoringCeded    Boolean               @default(false)
+  factoringEntity     String?
+  factoringRut        String?
+  factoringBankInfo   String?               // JSON string { bank, accountType, accountNumber }
+  purchaseOrderNumber String?
+  duplicateStatus     String                @default("NONE") // NONE | EXACT_IMAGE | EXACT_DATA | PARTIAL
+  imageHash           String?
+  category            String?
+  notes               String?
+  // Trazabilidad y segregación de funciones
+  createdByUserId     String?
+  approvedByUserId    String?
+  // Contabilidad
+  costCenterId        String?
+  costCenter          CostCenter?           @relation(fields: [costCenterId], references: [id])
+  // Cobranza AR
+  promisedPayDate     DateTime?
+  lastReminderAt      DateTime?
+  reminderCount       Int                   @default(0)
+  collectionNotes     String?
+  // Relaciones
+  fundId              String?
+  fund                Fund?                 @relation(fields: [fundId], references: [id])
+  counterpartyId      String
+  counterparty        Counterparty          @relation(fields: [counterpartyId], references: [id])
+  traces              AgentTrace[]
+  matches             ReconciliationMatch[]
+  captures            DocumentCapture[]
+  paykuPayments       PaykuPayment[]
+  createdAt           DateTime              @default(now())
+
+  @@index([organizationId, direction, status])
+}
+
+model BankAccount {
+  id                     String                 @id @default(cuid())
+  organizationId         String
+  organization           Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name                   String
+  bankName               String
+  accountNumber          String
+  currency               String                 @default("CLP")
+  openingBalance         Int                    @default(0)
+  statementEndingBalance Int?
+  transactions           BankTransaction[]
+  periods                ReconciliationPeriod[]
+  createdAt              DateTime               @default(now())
+
+  @@unique([organizationId, accountNumber])
+  @@index([organizationId])
+}
+
+model ReconciliationPeriod {
+  id               String      @id @default(cuid())
+  bankAccountId    String
+  bankAccount      BankAccount @relation(fields: [bankAccountId], references: [id], onDelete: Cascade)
+  periodKey        String      // YYYY-MM e.g. "2026-12"
+  status           String      @default("OPEN") // OPEN | CLOSED
+  statementBalance Int?
+  closedAt         DateTime?
+  closedBy         String?
+  notes            String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@unique([bankAccountId, periodKey])
+}
+
+model BankTransaction {
+  id               String                @id @default(cuid())
+  organizationId   String
+  organization     Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  bankAccountId    String?
+  bankAccount      BankAccount?          @relation(fields: [bankAccountId], references: [id])
+  date             DateTime
+  description      String
+  amount           Int                   // Positive = Abono (AR), Negative = Cargo (AP/EXPENSE)
+  status           String                @default("UNMATCHED") // UNMATCHED | SUGGESTED | MATCHED
+  matchLevel       Int?                  // 1 | 2 | 3 | 4
+  txType           String                @default("NORMAL") // NORMAL | SELF_TRANSFER
+  adjustmentAmount Int?
+  adjustmentReason String?
+  notes            String?
+  reconciledAt     DateTime?
+  reconciledBy     String?
+  matches          ReconciliationMatch[]
+  createdAt        DateTime              @default(now())
+
+  @@index([organizationId, status])
+}
+
+model ReconciliationMatch {
+  id                String          @id @default(cuid())
+  bankTransactionId String
+  documentId        String
+  matchedAmount     Int
+  confidence        Float
+  reason            String
+  confirmedByHuman  Boolean         @default(false)
+  createdBy         String?
+  adjustmentReason  String?
+  bankTransaction   BankTransaction @relation(fields: [bankTransactionId], references: [id], onDelete: Cascade)
+  document          Document        @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdAt         DateTime        @default(now())
+}
+
+model AgentTrace {
+  id         String   @id @default(cuid())
+  documentId String
+  agentName  String   // REVIEWER | AUDITOR | ADMINISTRATOR
+  decision   String   // PASS | WARN | BLOCK | LEARNED
+  summary    String
+  evidence   String?  // JSON string
+  createdAt  DateTime @default(now())
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
+model AgentMemoryRule {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  pattern        String
+  action         String
+  description    String
+  timesUsed      Int          @default(0)
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId])
+}
+
+model WhatsAppSession {
+  id             String       @id @default(cuid())
+  organizationId String       @unique
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  status         String       @default("QR_READY") // DISCONNECTED | QR_READY | CONNECTED | DISCONNECT_REQUESTED
+  phoneNumber    String?
+  accountName    String?
+  qrRaw          String?
+  logsJson       String?      // JSON array of { time, level, message }
+  updatedAt      DateTime     @updatedAt
+}
+
+model CompanySettings {
+  id                 String       @id @default(cuid())
+  organizationId     String       @unique
+  organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  legalName          String       @default("Constructora Andes SpA")
+  rut                String       @default("76.842.190-3")
+  activeUserName     String       @default("Luis Francisco Barra")
+  defaultPayrollBank String       @default("banco_estado")
+  payerAccountNumber String       @default("00-76842190-01")
+  payrollDelimiter   String       @default(";")
+  payrollRutFormat   String       @default("clean") // clean | formatted
+  initialCashBalance Int          @default(24850000)
+  ocThresholdClp     Int          @default(2500000)
+  foodPolicyLimitClp Int          @default(35000)
+  enforceSegregation Boolean      @default(true)
+  updatedAt          DateTime     @updatedAt
+}
+
+model AccountingAccount {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  code           String        // Plan de cuentas chileno (ej. 110101, 210101, 510101)
+  name           String
+  type           String        // ASSET | LIABILITY | EQUITY | INCOME | EXPENSE
+  categoryMap    String?       // Categoría de documento que mapea a esta cuenta
+  isSystem       Boolean       @default(false)
+  lines          JournalLine[]
+  createdAt      DateTime      @default(now())
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+model JournalEntry {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  entryNumber    Int
+  date           DateTime
+  gloss          String
+  sourceType     String        // AP_INVOICE | AR_INVOICE | EXPENSE | RECONCILIATION | NETTING | MANUAL
+  sourceId       String?
+  status         String        @default("POSTED") // DRAFT | POSTED | EXPORTED
+  exportedFormat String?       // NUBOX | SOFTLAND | DEFONTANA | STANDARD_CSV
+  exportedAt     DateTime?
+  createdBy      String
+  lines          JournalLine[]
+  createdAt      DateTime      @default(now())
+
+  @@index([organizationId, date])
+}
+
+model JournalLine {
+  id              String            @id @default(cuid())
+  journalEntryId  String
+  journalEntry    JournalEntry      @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  accountId       String
+  account         AccountingAccount @relation(fields: [accountId], references: [id])
+  costCenterId    String?
+  costCenter      CostCenter?       @relation(fields: [costCenterId], references: [id])
+  counterpartyRut String?
+  description     String
+  debit           Int               @default(0) // Enteros CLP
+  credit          Int               @default(0) // Enteros CLP
+}
+
+model BackgroundJob {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  type           String       // CROMA_AUDIT | CROMA_GRAPH
+  status         String       @default("QUEUED") // QUEUED | RUNNING | COMPLETED | FAILED
+  payloadJson    String
+  resultJson     String?
+  attempts       Int          @default(0)
+  maxAttempts    Int          @default(3)
+  lastError      String?
+  runAfter       DateTime     @default(now())
+  startedAt      DateTime?
+  completedAt    DateTime?
+  createdBy      String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId, status, createdAt])
+}
+
+model PaykuPayment {
+  id              String       @id @default(cuid())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  documentId      String
+  document        Document     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  kind            String       // CHECKOUT | PAYOUT
+  orderId         String       @unique
+  paykuId         String?      // trx... (checkout) or mor... (payout)
+  paymentUrl      String?
+  amount          Int          // CLP integer
+  currency        String       @default("CLP")
+  status          String       @default("PENDING") // PENDING | SUCCESS | FAILED
+  beneficiaryName String?
+  beneficiaryRut  String?
+  paymentMethod   Int?         // 99 = All, 1 = Webpay, 19 = Fintoc, etc.
+  errorMessage    String?
+  rawResponseJson String?
+  paidAt          DateTime?
+  createdByUserId String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([organizationId, kind, status])
+  @@index([documentId, createdAt])
+}
+
+model AutomationRule {
+  id              String       @id @default(cuid())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name            String
+  description     String?
+  icon            String       @default("zap")
+  color           String       @default("blue") // blue | emerald | amber | rose | slate | cyan
+  enabled         Boolean      @default(true)
+  triggerType     String       // AR_INVOICE_DUE | AP_INVOICE_RECEIVED | FUND_CLOSING_SOON | PRE_PAYROLL_CHECK | BANK_UNMATCHED
+  triggerConfig   String       // JSON string
+  conditionsJson  String       @default("[]") // JSON array of condition blocks
+  actionsJson     String       @default("[]") // JSON array of action blocks
+  runCount        Int          @default(0)
+  lastRunAt       DateTime?
+  lastRunStatus   String?      // SUCCESS | NO_MATCH | ERROR
+  lastRunSummary  String?
+  createdBy       String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([organizationId, enabled])
+}

@@ -1,0 +1,312 @@
+.sf-list-title,
+.sf-list-title > div,
+.sf-section-heading,
+.sf-icon-heading,
+.sf-inline-actions,
+.sf-filters,
+.sf-evidence-top,
+.sf-explore,
+.sf-explore > span,
+.sf-owner,
+.sf-account-state,
+.sf-search,
+.sf-identity-button,
+.sf-check-label,
+.sf-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sf-list-title,
+.sf-section-heading,
+.sf-evidence-top,
+.sf-explore {
+  justify-content: space-between;
+}
+.sf-list-title {
+  padding: 18px 20px;
+}
+.sf-list-title > span,
+.sf-count,
+.sf-section-heading p,
+.sf-secondary-line,
+.sf-audit-context,
+.sf-audit-meta,
+.sf-view p,
+.sf-meter-caption {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.sf-filters {
+  padding: 0 20px 16px;
+  flex-wrap: wrap;
+}
+.sf-select {
+  font-size: 12px;
+}
+.sf-search {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0 10px;
+  color: var(--muted);
+}
+.sf-search input {
+  border: 0;
+  font-size: 12px;
+}
+.sf-identity-button,
+.sf-receipt-link {
+  padding: 0;
+  text-align: left;
+}
+.sf-identity-button > span:last-child,
+.sf-network-node > div,
+.sf-fund-choice span {
+  display: grid;
+  gap: 3px;
+}
+.sf-company-mark,
+.sf-fund-mark {
+  background: #f0f3f9;
+  color: #54647f;
+  padding: 8px;
+  border-radius: 7px;
+}
+.sf-identity-button small,
+.sf-fund-choice small,
+.sf-network-node small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.sf-secondary-line {
+  display: block;
+}
+.sf-amount {
+  text-align: right;
+}
+.sf-empty {
+  padding: 34px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+.sf-sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.sf-pill,
+.sf-evidence-state {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  border-radius: 20px;
+  padding: 4px 9px;
+  background: #f0f1f4;
+  font-size: 11px;
+  font-weight: 550;
+}
+.sf-pill i {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.sf-risk-low,
+.sf-evidence-available {
+  background: #edf6f0;
+  color: #267858;
+}
+.sf-risk-medium,
+.sf-evidence-warning {
+  background: #fcf2de;
+  color: #946319;
+}
+.sf-risk-high {
+  background: #fbe9e5;
+  color: #a44e3c;
+}
+.sf-verified {
+  color: #378463;
+}
+.sf-pending {
+  color: #99682b;
+}
+.sf-row-action {
+  padding: 6px;
+  border-radius: 6px;
+  color: #737b8a;
+}
+.sf-row-action:hover {
+  background: #edf2fb;
+}
+.sf-view,
+.sf-audit-block,
+.sf-evidence-list,
+.sf-fund-content {
+  display: grid;
+  gap: 15px;
+}
+.sf-view h3 {
+  font-size: 15px;
+}
+.sf-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: #f7f8fa;
+  border-radius: 9px;
+  padding: 15px;
+}
+.sf-detail-grid dt,
+.sf-balances span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.sf-detail-grid dd {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 540;
+}
+.sf-inline-actions,
+.sf-audit-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sf-audit-block,
+.sf-explore {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.sf-explore,
+.sf-back {
+  color: var(--blue);
+  font-size: 12px;
+}
+.sf-back {
+  margin-bottom: 16px;
+}
+.sf-evidence-row {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+.sf-evidence-row a {
+  color: var(--blue);
+  font-size: 11px;
+}
+.sf-evidence-row a svg {
+  margin-left: 5px;
+}
+.sf-network ul {
+  border-left: 1px solid #cfd7e6;
+  list-style: none;
+  padding-left: 18px;
+  margin: 7px 0 5px 12px;
+}
+.sf-network-node {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  background: #f4f6fa;
+  border-radius: 8px;
+  margin: 6px 0;
+}
+.sf-funds-layout {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr);
+  gap: 15px;
+  align-items: start;
+}
+.sf-fund-choice {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.sf-fund-active {
+  background: #edf3ff;
+  color: #2a56b9;
+}
+.sf-fund-summary {
+  padding: 20px;
+}
+.sf-balances {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 20px 0 15px;
+}
+.sf-balances strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.sf-main-balance strong {
+  font-size: 29px;
+}
+.sf-meter {
+  height: 5px;
+  background: #e9eef7;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.sf-meter div {
+  height: 100%;
+  background: #5a7cd1;
+}
+.sf-meter-caption {
+  margin-top: 7px;
+  font-size: 11px;
+}
+.sf-form-error,
+.sf-over-budget {
+  color: #9b4d36;
+}
+.sf-explore {
+  width: 100%;
+}
+.sf-funds-list {
+  overflow: hidden;
+}
+.sf-directory-table td {
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .sf-funds-layout {
+    grid-template-columns: 1fr;
+  }
+  .sf-balances {
+    gap: 13px;
+  }
+  .sf-filters,
+  .sf-list-title {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .sf-detail-grid {
+    gap: 12px;
+  }
+  .sf-search input {
+    width: 100%;
+    min-width: 0;
+  }
+  .sf-search {
+    max-width: 100%;
+  }
+}

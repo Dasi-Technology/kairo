@@ -1,0 +1,267 @@
+.ap-fields,
+.ap-demo,
+.ap-attachment,
+.ap-destination,
+.ap-order,
+.history-line {
+  display: grid;
+  gap: 10px;
+}
+.ap-fields {
+  gap: 14px;
+}
+.ap-amount-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.ap-drop {
+  width: 100%;
+  border: 1px dashed #b8c4d9;
+  border-radius: 12px;
+  background: #f8faff;
+  min-height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: #415172;
+  padding: 20px;
+}
+.ap-drop:hover,
+.ap-drop.dragging {
+  background: #edf2ff;
+  border-color: #5679cb;
+}
+.ap-drop span:not(.ap-drop-icon),
+.ap-demo-row small {
+  font-size: 11px;
+  color: #677386;
+}
+.ap-drop strong {
+  font-size: 14px;
+}
+.ap-demo {
+  gap: 0;
+}
+.ap-demo h3 {
+  margin: 8px 0;
+}
+.ap-demo-row,
+.ap-original,
+.ap-file-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid #e2e5ec;
+  border-radius: 8px;
+}
+.ap-demo-row + .ap-demo-row {
+  margin-top: 7px;
+}
+.ap-demo-row:hover {
+  background: #fafbfe;
+}
+.ap-demo-row > span {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.ap-demo-row b {
+  font-size: 13px;
+  font-weight: 550;
+}
+.ap-original p,
+.ap-file-head,
+.ap-destination p {
+  font-size: 12px;
+}
+.ap-file-head a,
+.ap-file-head button {
+  margin-left: auto;
+}
+.ap-file-head strong {
+  overflow-wrap: anywhere;
+}
+.ap-attachment iframe,
+.ap-attachment img {
+  width: 100%;
+  height: 350px;
+  object-fit: contain;
+  border: 1px solid #e1e4e9;
+  border-radius: 8px;
+}
+.ap-error {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #a84436;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ap-link,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #305abb;
+  font-size: 12px;
+  padding: 0;
+  justify-content: flex-start;
+}
+.back {
+  margin-bottom: 15px;
+}
+.inline-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.inline-actions select,
+.toolbar select {
+  font-size: 12px;
+  padding: 8px 10px;
+}
+.invoice-total {
+  padding: 18px;
+  background: #f3f5f9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.invoice-total > span:first-child {
+  display: grid;
+  gap: 4px;
+}
+.invoice-total small {
+  color: #626875;
+  font-size: 11px;
+}
+.invoice-total strong {
+  font-size: 32px;
+  font-weight: 550;
+  letter-spacing: -0.05em;
+}
+.invoice-total em {
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0;
+  font-weight: 450;
+}
+.ap-destination,
+.ap-order,
+.demo-receipt {
+  background: #fafbfc;
+  border: 1px solid #e4e7ec;
+  border-radius: 9px;
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+.ap-destination h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ap-destination small,
+.history-line p,
+.history-line small,
+.demo-receipt small {
+  font-size: 11.5px;
+  color: #626975;
+}
+.ap-order dd {
+  max-width: 70%;
+}
+.demo-receipt h3 {
+  margin: 10px 0 4px;
+}
+.demo-receipt .detail-list {
+  margin-top: 12px;
+}
+.history-line {
+  gap: 4px;
+  border-left: 2px solid #d7e1fc;
+  padding-left: 12px;
+}
+.choice-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+}
+.choice-line input {
+  flex: none;
+}
+.choice-line span {
+  flex: 1;
+}
+.choice-line small,
+.secondary-line {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.age-panel {
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.age-bands {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin-top: 14px;
+}
+.age-bands > div {
+  display: grid;
+  gap: 5px;
+}
+.age-bands span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.age-bands strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.age-bands > div > div {
+  height: 4px;
+  background: #edf0f6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.age-bands i {
+  display: block;
+  height: 100%;
+  background: #6184cd;
+}
+@media (max-width: 600px) {
+  .age-bands {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ap-amount-fields {
+    gap: 7px;
+  }
+  .ap-order dd {
+    max-width: 63%;
+  }
+  .ap-order .detail-list > div {
+    align-items: flex-start;
+  }
+}
+
+.source-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 325px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  font-size: 11px;
+}
