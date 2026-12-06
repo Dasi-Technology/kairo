@@ -1,0 +1,610 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* KairoDomain in Frameworks */ = {isa = PBXBuildFile; productRef = A20000010000000000000001 /* KairoDomain */; };
+		A10000020000000000000001 /* KairoNetworking in Frameworks */ = {isa = PBXBuildFile; productRef = A20000020000000000000001 /* KairoNetworking */; };
+		A10000030000000000000001 /* KairoDomain in Frameworks (Widgets) */ = {isa = PBXBuildFile; productRef = A20000030000000000000001 /* KairoDomain */; };
+		A10000040000000000000001 /* KairoDomain in Frameworks (Share) */ = {isa = PBXBuildFile; productRef = A20000040000000000000001 /* KairoDomain */; };
+		A10000050000000000000001 /* KairoWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* KairoWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A10000060000000000000001 /* KairoShareExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* KairoShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E10000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C00000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C10000020000000000000001;
+			remoteInfo = KairoWidgets;
+		};
+		E10000020000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C00000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C10000030000000000000001;
+			remoteInfo = KairoShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C40000010000000000000001 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A10000050000000000000001 /* KairoWidgets.appex in Embed App Extensions */,
+				A10000060000000000000001 /* KairoShareExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000010000000000000001 /* Kairo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kairo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000020000000000000001 /* KairoWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KairoWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000030000000000000001 /* KairoShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KairoShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		B20000010000000000000001 /* Exceptions for "Kairo" folder in "Kairo" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
+			);
+			target = C10000010000000000000001 /* Kairo */;
+		};
+		B20000020000000000000001 /* Exceptions for "KairoWidgets" folder in "KairoWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C10000020000000000000001 /* KairoWidgets */;
+		};
+		B20000030000000000000001 /* Exceptions for "KairoShareExtension" folder in "KairoShareExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C10000030000000000000001 /* KairoShareExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B30000010000000000000001 /* Kairo */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B20000010000000000000001 /* Exceptions for "Kairo" folder in "Kairo" target */,
+			);
+			path = Kairo;
+			sourceTree = "<group>";
+		};
+		B30000020000000000000001 /* KairoWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B20000020000000000000001 /* Exceptions for "KairoWidgets" folder in "KairoWidgets" target */,
+			);
+			path = KairoWidgets;
+			sourceTree = "<group>";
+		};
+		B30000030000000000000001 /* KairoShareExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B20000030000000000000001 /* Exceptions for "KairoShareExtension" folder in "KairoShareExtension" target */,
+			);
+			path = KairoShareExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B40000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* KairoDomain in Frameworks */,
+				A10000020000000000000001 /* KairoNetworking in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B40000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000030000000000000001 /* KairoDomain in Frameworks (Widgets) */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B40000030000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000040000000000000001 /* KairoDomain in Frameworks (Share) */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B50000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				B30000010000000000000001 /* Kairo */,
+				B30000020000000000000001 /* KairoWidgets */,
+				B30000030000000000000001 /* KairoShareExtension */,
+				B50000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B50000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* Kairo.app */,
+				B10000020000000000000001 /* KairoWidgets.appex */,
+				B10000030000000000000001 /* KairoShareExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C10000010000000000000001 /* Kairo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D10000020000000000000001 /* Build configuration list for PBXNativeTarget "Kairo" */;
+			buildPhases = (
+				C20000010000000000000001 /* Sources */,
+				B40000010000000000000001 /* Frameworks */,
+				C30000010000000000000001 /* Resources */,
+				C40000010000000000000001 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E20000010000000000000001 /* PBXTargetDependency */,
+				E20000020000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B30000010000000000000001 /* Kairo */,
+			);
+			name = Kairo;
+			packageProductDependencies = (
+				A20000010000000000000001 /* KairoDomain */,
+				A20000020000000000000001 /* KairoNetworking */,
+			);
+			productName = Kairo;
+			productReference = B10000010000000000000001 /* Kairo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C10000020000000000000001 /* KairoWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D10000030000000000000001 /* Build configuration list for PBXNativeTarget "KairoWidgets" */;
+			buildPhases = (
+				C20000020000000000000001 /* Sources */,
+				B40000020000000000000001 /* Frameworks */,
+				C30000020000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B30000020000000000000001 /* KairoWidgets */,
+			);
+			name = KairoWidgets;
+			packageProductDependencies = (
+				A20000030000000000000001 /* KairoDomain */,
+			);
+			productName = KairoWidgets;
+			productReference = B10000020000000000000001 /* KairoWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C10000030000000000000001 /* KairoShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D10000040000000000000001 /* Build configuration list for PBXNativeTarget "KairoShareExtension" */;
+			buildPhases = (
+				C20000030000000000000001 /* Sources */,
+				B40000030000000000000001 /* Frameworks */,
+				C30000030000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B30000030000000000000001 /* KairoShareExtension */,
+			);
+			name = KairoShareExtension;
+			packageProductDependencies = (
+				A20000040000000000000001 /* KairoDomain */,
+			);
+			productName = KairoShareExtension;
+			productReference = B10000030000000000000001 /* KairoShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C00000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					C10000010000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					C10000020000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					C10000030000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = D10000010000000000000001 /* Build configuration list for PBXProject "Kairo" */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				en,
+				Base,
+			);
+			mainGroup = B50000010000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A30000010000000000000001 /* XCLocalSwiftPackageReference "Packages/KairoCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B50000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C10000010000000000000001 /* Kairo */,
+				C10000020000000000000001 /* KairoWidgets */,
+				C10000030000000000000001 /* KairoShareExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C30000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C30000020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C30000030000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C20000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C20000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C20000030000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E20000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C10000020000000000000001 /* KairoWidgets */;
+			targetProxy = E10000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		E20000020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C10000030000000000000001 /* KairoShareExtension */;
+			targetProxy = E10000020000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		D20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		D20000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D20000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = T9586YC38S;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Kairo/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miguelhiguera.kairo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D20000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = T9586YC38S;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Kairo/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miguelhiguera.kairo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D20000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T9586YC38S;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KairoWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miguelhiguera.kairo.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D20000060000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T9586YC38S;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KairoWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miguelhiguera.kairo.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D20000070000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T9586YC38S;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KairoShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miguelhiguera.kairo.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D20000080000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T9586YC38S;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KairoShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miguelhiguera.kairo.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D10000010000000000000001 /* Build configuration list for PBXProject "Kairo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D20000010000000000000001 /* Debug */,
+				D20000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D10000020000000000000001 /* Build configuration list for PBXNativeTarget "Kairo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D20000030000000000000001 /* Debug */,
+				D20000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D10000030000000000000001 /* Build configuration list for PBXNativeTarget "KairoWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D20000050000000000000001 /* Debug */,
+				D20000060000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D10000040000000000000001 /* Build configuration list for PBXNativeTarget "KairoShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D20000070000000000000001 /* Debug */,
+				D20000080000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A30000010000000000000001 /* XCLocalSwiftPackageReference "Packages/KairoCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/KairoCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A20000010000000000000001 /* KairoDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A30000010000000000000001 /* XCLocalSwiftPackageReference "Packages/KairoCore" */;
+			productName = KairoDomain;
+		};
+		A20000020000000000000001 /* KairoNetworking */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A30000010000000000000001 /* XCLocalSwiftPackageReference "Packages/KairoCore" */;
+			productName = KairoNetworking;
+		};
+		A20000030000000000000001 /* KairoDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A30000010000000000000001 /* XCLocalSwiftPackageReference "Packages/KairoCore" */;
+			productName = KairoDomain;
+		};
+		A20000040000000000000001 /* KairoDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A30000010000000000000001 /* XCLocalSwiftPackageReference "Packages/KairoCore" */;
+			productName = KairoDomain;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C00000010000000000000001 /* Project object */;
+}
